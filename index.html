@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta content="#123f78" name="theme-color"/>
+    <meta content="Post-Op Care patient recovery monitoring demo with doctor and patient workspaces." name="description"/>
+    <title>
+      Post-Op Care | Recovery Monitoring
+    </title>
+    <link href="style.css" rel="stylesheet"/>
+  </head>
+  <body>
+    <!-- 4) عرض رسائل النظام -->
+    <div aria-live="polite" class="toast" id="toast" role="status">
+    </div>
+    <div class="app-loader" id="appLoader" aria-hidden="true">
+      <div class="loader-brand"><span class="loader-mark">✚</span><b>Post-Op <strong>Care</strong></b><small>RECOVERY MONITORING</small></div>
+      <div class="heartbeat-track"><svg viewBox="0 0 360 54" preserveAspectRatio="none" aria-hidden="true"><path class="heartbeat-line" d="M0 28 H82 L96 28 L108 12 L121 43 L137 5 L153 29 H190 L204 28 L216 17 L229 39 L244 8 L258 28 H360"/></svg></div>
+      <span class="loader-caption">Preparing your care workspace…</span>
+    </div>
+    <!-- 5) واجهة الدخول والتسجيل -->
+    <section class="auth-view" id="authView">
+      <!-- 6) الجزء المرئي من شاشة الدخول -->
+      <div class="auth-photo">
+        <div class="auth-photo-overlay">
+        </div>
+        <!-- 7) عرض شعار واسم المشروع -->
+        <div class="brand brand-light">
+          <span class="brand-mark">
+            ✚
+          </span>
+          <span>
+            Post-Op
+            <b>
+              Care
+            </b>
+            <small>
+              RECOVERY MONITORING
+            </small>
+          </span>
+        </div>
+        <!-- 8) عرض نبذة عن النظام -->
+        <div class="auth-photo-copy">
+          <span class="eyebrow">
+            YOUR RECOVERY, OUR PRIORITY
+          </span>
+          <h1>
+            Better care.
+            <br/>
+            Safer recovery.
+          </h1>
+          <p>
+            Stay connected with your doctor after surgery. Track your recovery, share health updates, and get support at every step.
+          </p>
+        </div>
+        <div class="photo-caption">
+          <span class="caption-dot">
+          </span>
+          Connected care beyond the hospital
+        </div>
+      </div>
+      <!-- 9) مكان نموذج الدخول والتسجيل -->
+      <div class="auth-side">
+        <div class="auth-topline">
+          <span>
+            Welcome to Post-Op Care
+          </span>
+          <span class="secure-label">
+            🔒 Secure access
+          </span>
+        </div>
+        <div class="auth-card">
+          <div class="brand brand-blue">
+            <span class="brand-mark">
+              ✚
+            </span>
+            <span>
+              Post-Op
+              <b>
+                Care
+              </b>
+              <small>
+                RECOVERY MONITORING
+              </small>
+            </span>
+          </div>
+          <!-- 10) عنوان شاشة الدخول -->
+          <div class="auth-heading">
+            <span class="eyebrow blue-eyebrow">
+              LOGIN &amp; REGISTRATION
+            </span>
+            <h2 id="authTitle">
+              Welcome back!
+            </h2>
+            <p id="authSubtitle">
+              Allows patients and doctors to securely access the Post-Op Care system using their assigned account.
+            </p>
+          </div>
+          <!-- 11) اختيار نوع الحساب -->
+          <div aria-label="Choose account type" class="role-picker">
+            <button class="role-choice" data-role="patient" type="button">
+              <span class="role-symbol">
+                ♙
+              </span>
+              <span>
+                <b>
+                  Patient
+                </b>
+                <small>
+                  My recovery
+                </small>
+              </span>
+            </button>
+            <button class="role-choice active" data-role="doctor" type="button">
+              <span class="role-symbol">
+                ⚕
+              </span>
+              <span>
+                <b>
+                  Doctor
+                </b>
+                <small>
+                  Care workspace
+                </small>
+              </span>
+            </button>
+          </div>
+          <!-- 12) التبديل بين الدخول والتسجيل -->
+          <div class="auth-tabs">
+            <button class="active" id="loginTab" type="button">
+              Login
+            </button>
+            <button id="registerTab" type="button">
+              Register
+            </button>
+          </div>
+          <!-- 13) نموذج إدخال بيانات الحساب -->
+          <form id="authForm" novalidate="">
+            <!-- 14) إدخال الاسم الكامل -->
+            <div class="field" hidden="" id="nameField">
+              <label for="authName">
+                Full name
+              </label>
+              <input autocomplete="name" id="authName" placeholder="Enter your full name" type="text"/>
+            </div>
+            <!-- 15) اختيار النوع -->
+            <div class="field" hidden="" id="sexField">
+              <label for="patientSex">
+                Sex / Gender
+                <span class="muted">
+                  (optional)
+                </span>
+              </label>
+              <select id="patientSex">
+                <option selected="" value="Not Specified">
+                  Not Specified
+                </option>
+                <option value="Male">
+                  Male
+                </option>
+                <option value="Female">
+                  Female
+                </option>
+              </select>
+            </div>
+            <!-- 16) إدخال رقم الهاتف -->
+            <div class="field" hidden="" id="phoneField">
+              <label for="patientPhone">
+                Phone number
+              </label>
+              <input autocomplete="tel" id="patientPhone" placeholder="Enter your phone number" type="tel"/>
+            </div>
+            <!-- 17) إدخال نوع العملية -->
+            <div class="field" hidden="" id="procedureField">
+              <label for="patientProcedure">
+                Surgery / Procedure
+              </label>
+              <input id="patientProcedure" placeholder="e.g. Appendectomy" type="text"/>
+            </div>
+            <!-- 18) إدخال تاريخ العملية -->
+            <div class="field" hidden="" id="surgeryDateField">
+              <label for="patientSurgeryDate">
+                Surgery date
+              </label>
+              <input id="patientSurgeryDate" type="date"/>
+            </div>
+            <!-- 19) إدخال كود دعوة الطبيب -->
+            <div class="field" hidden="" id="doctorCodeField">
+              <label for="doctorInviteCode">
+                Doctor invitation code
+              </label>
+              <input autocomplete="off" id="doctorInviteCode" placeholder="Enter the code provided by your doctor" type="text"/>
+              <small class="muted">
+                Ask your treating doctor for their personal invitation code.
+              </small>
+            </div>
+            <div class="field">
+              <!-- 20) إدخال البريد الإلكتروني -->
+              <label for="authEmail">
+                Email address
+              </label>
+              <input autocomplete="username" id="authEmail" placeholder="name@example.com" required="" type="email"/>
+            </div>
+            <div class="field">
+              <!-- 21) إدخال كلمة المرور وإظهارها -->
+              <label for="authPassword">
+                Password
+              </label>
+              <div class="password-field">
+                <input autocomplete="current-password" id="authPassword" placeholder="Enter your password" required="" type="password"/>
+                <button aria-label="Show password" id="togglePassword" type="button">
+                  Show
+                </button>
+              </div>
+            </div>
+            <!-- 22) تأكيد كلمة المرور -->
+            <div class="field" hidden="" id="confirmField">
+              <label for="confirmPassword">
+                Confirm password
+              </label>
+              <input autocomplete="new-password" id="confirmPassword" placeholder="Re-enter your password" type="password"/>
+            </div>
+            <!-- 23) تذكر الحساب واستعادة كلمة المرور -->
+            <div class="auth-row" id="rememberRow">
+              <label class="check-label">
+                <input checked="" id="rememberMe" type="checkbox"/>
+                Remember me
+              </label>
+              <button class="link-button" id="forgotButton" type="button">
+                Forgot password?
+              </button>
+            </div>
+            <!-- 24) تنفيذ الدخول أو التسجيل -->
+            <button class="btn btn-primary btn-block" id="authSubmit" type="submit">
+              Login
+              <span>
+                &rarr;
+              </span>
+            </button>
+            <!-- 25) عرض نتيجة عملية الدخول -->
+            <p aria-live="polite" class="form-message" id="authMessage">
+            </p>
+          </form>
+          <!-- 26) بيانات حسابات التجربة -->
+          <div class="demo-access">
+            <b>
+              Demo accounts
+            </b>
+            <div>
+              <span>
+                Patient
+              </span>
+              <code>
+                patient@postopcare.com
+              </code>
+              <code>
+                123456
+              </code>
+            </div>
+            <div>
+              <span>
+                Doctor
+              </span>
+              <code>
+                doctor@postopcare.com
+              </code>
+              <code>
+                123456
+              </code>
+            </div>
+          </div>
+          <p class="auth-footnote">
+            Prototype access: demo information is stored locally in this browser.
+          </p>
+        </div>
+        <!-- 27) حقوق النشر أسفل الصفحة -->
+        <div class="copyright">
+          &copy; 2026 Post-Op Care &middot; Recovery support after surgery
+        </div>
+      </div>
+    </section>
+    <!-- 28) مساحة التطبيق بعد تسجيل الدخول -->
+    <section class="app-view" hidden="" id="appView">
+      <!-- 29) القائمة الجانبية للتنقل -->
+      <aside class="sidebar" id="sidebar">
+        <div class="brand brand-light side-brand">
+          <span class="brand-mark">
+            ✚
+          </span>
+          <span>
+            Post-Op
+            <b>
+              Care
+            </b>
+            <small>
+              RECOVERY MONITORING
+            </small>
+          </span>
+        </div>
+        <!-- 30) عرض بيانات المستخدم -->
+        <div class="side-profile">
+          <div class="user-avatar" id="sideAvatar">
+            DR
+          </div>
+          <div class="side-profile-copy">
+            <b id="sideName">
+              Dr. Ahmed Rabie
+            </b>
+            <small id="sideRole">
+              Doctor
+            </small>
+          </div>
+          <span class="online-dot">
+          </span>
+        </div>
+        <div class="nav-caption">
+          WORKSPACE
+        </div>
+        <!-- 31) مكان عناصر قائمة التنقل -->
+        <nav aria-label="Main navigation" class="side-nav" id="sideNav">
+        </nav>
+        <!-- 32) معلومات الدعم وتسجيل الخروج -->
+        <div class="sidebar-bottom">
+          <div class="support-card">
+            <span>
+              ♡
+            </span>
+            <b>
+              Care beyond surgery
+            </b>
+            <small>
+              Recovery is a journey. We are with you.
+            </small>
+          </div>
+          <button class="logout-button" id="logoutButton" type="button">
+            <span>
+              &rarrhk;
+            </span>
+            Log out
+          </button>
+        </div>
+      </aside>
+      <!-- 33) المساحة الرئيسية لعرض الصفحات -->
+      <div class="workspace">
+        <!-- 34) الشريط العلوي للتطبيق -->
+        <header class="topbar">
+          <button aria-label="Open menu" class="mobile-menu" id="mobileMenu" type="button">
+            ☰
+          </button>
+          <!-- 35) عرض مكان الصفحة الحالية -->
+          <div class="breadcrumb">
+            <span>
+              Post-Op Care
+            </span>
+            <span class="crumb-sep">
+              /
+            </span>
+            <b id="breadcrumbTitle">
+              Patient Dashboard
+            </b>
+          </div>
+          <!-- 36) أزرار الإشعارات والتحكم -->
+          <div class="topbar-actions">
+            <button class="utility-button" id="backButton" type="button" title="Go back" aria-label="Go back">←</button>
+            <button class="utility-button" id="themeButton" type="button" title="Toggle light and dark mode" aria-label="Toggle theme">☾</button>
+            <button aria-label="Open alerts" class="notification-button" id="notificationButton" type="button">
+              <span>
+                ♧
+              </span>
+              <i class="notification-count" id="notificationCount">
+                2
+              </i>
+            </button>
+            <div class="top-user">
+              <div class="user-avatar small" id="topAvatar">
+                DR
+              </div>
+              <span id="topName">
+                Dr. Ahmed Rabie
+              </span>
+              <span class="chevron">
+                ⌄
+              </span>
+            </div>
+            <button class="workspace-switch" hidden="" id="switchRoleButton" title="Switch between the doctor and patient demo workspaces" type="button">
+              Patient demo view
+            </button>
+          </div>
+        </header>
+        <!-- 37) عرض محتوى صفحات المريض والطبيب -->
+        <main class="page-content" id="pageContent" tabindex="-1">
+        </main>
+      </div>
+    </section>
+    <!-- 38) مكان ظهور النوافذ المنبثقة -->
+    <div id="modalRoot">
+    </div>
+    <!-- 39) ربط ملف JavaScript لتشغيل الوظائف -->
+    <script src="app.js">
+    </script>
+  </body>
+</html>
